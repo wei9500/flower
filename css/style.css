@@ -1,0 +1,1006 @@
+@charset "UTF-8";
+/* 編碼一定要在第一行 */
+@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&family=Lavishly+Yours&family=Kaushan+Script&family=Montserrat&family=Roboto&display=swap');
+@import url(./var.css);
+
+@font-face {
+    font-family: "ChettaVissto";
+    src: url(../webfonts/ChettaVissto.otf);
+}
+
+
+* {
+    box-sizing: border-box;
+    /* 不累加邊框與內距 */
+}
+
+/* 不累加邊框及內距 */
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    /* = 1em */
+    font: inherit;
+    vertical-align: baseline;
+}
+
+/* 重置字體 */
+body {
+    font-family:
+        /*英文*/
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Helvetica, Arial,
+        /*中文*/
+        "蘋方-繁", "PingFang TC", "黑體-繁", "Heiti TC", "微軟正黑體", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    line-height: 1.5;
+}
+
+/* 重置標題 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: normal;
+}
+
+/* 重置列表 */
+ul,
+ol {
+    list-style: none;
+}
+
+/* 平滑滾動效果 */
+/* html,body {
+    scroll-behavior: smooth;
+} */
+
+
+/* 重置圖片 */
+img {
+    display: block;
+    width: 100%;
+}
+
+/* 重置連接 */
+a {
+    display: block;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+/* 重置捲軸 */
+/* 前面沒有帶元素就是直接整站的捲軸全改 */
+/* 主要捲軸 */
+::-webkit-scrollbar {
+    background-color: var(--secondary-2);
+}
+
+/* 捲軸上下按鈕 */
+::-webkit-scrollbar-button {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 垂直捲軸上下按鈕 */
+::-webkit-scrollbar-button:vertical:single-button:start {
+    background-image: url(../images/arrow-up.svg);
+}
+
+::-webkit-scrollbar-button:vertical:single-button:end {
+    background-image: url(../images/arrow-down.svg);
+}
+
+/* 水平捲軸左右按鈕 */
+::-webkit-scrollbar-button:horizontal:single-button:start {
+    background-image: url(../images/arrow-left.svg);
+}
+
+::-webkit-scrollbar-button:horizontal:single-button:end {
+    background-image: url(../images/arrow-right.svg);
+}
+
+/* 可拖曳改變大小的按鈕 */
+::-webkit-resizer {
+    background-image: url(../images/arrow-45.svg);
+}
+
+/* 捲軸把手 */
+::-webkit-scrollbar-thumb {
+    background-color: var(--secondary-4);
+    border-radius: var(--radius-full);
+}
+
+/* 垂直水平捲軸相交的底部角落 */
+::-webkit-scrollbar-corner {
+    /* background-color: var(--secondary-3); */
+}
+
+
+/* 頁首區 */
+#navbar {
+    position: fixed;
+    z-index: 999;
+    /* 數字愈大排序愈前 */
+    width: 100%;
+    /* position預設w:hug，修改了原本block預設w:fill */
+
+    display: flex;
+    /* flex彈性佈局，控制子元素的排版，預設主軸:水平 */
+    justify-content: space-between;
+
+    padding: 20px;
+
+    /* 子元素主軸貼齊頭尾 */
+    & .logo {
+        width: 65px;
+    }
+
+    & .topbar {
+        & .hamburger {
+            display: none;
+            /* 桌機版不要顯示漢堡按鈕 */
+        }
+
+        @media (max-width:1024px) {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+
+            & .is-active {
+                & .bar:nth-child(1) {
+                    transform: rotate(45deg) translateY(6px) translateX(5px);
+                }
+
+                & .bar:nth-child(2) {
+                    opacity: 0;
+                }
+
+                & .bar:nth-child(3) {
+                    transform: rotate(-45deg) translateY(-6px) translateX(5px);
+                }
+            }
+
+            & .hamburger {
+                display: block;
+                /* 平板以下顯示漢堡按鈕 */
+                margin-bottom: var(--space-sm);
+                /* 修改button預設樣式 */
+                background-color: transparent;
+                border: none;
+
+                & .bar {
+                    display: block;
+                    width: 24px;
+                    height: 3px;
+                    background-color: var(--dark);
+                    margin: 5px auto;
+                }
+            }
+        }
+
+
+
+        & .navigation {
+            @media (max-width:1024px) {
+                display: none;
+                animation: hide 1s both;
+                flex-direction: column;
+                border-radius: var(--radius-small);
+                /* 玻璃擬態效果 */
+                background-color: rgba(255, 255, 255, .4);
+                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2),
+                    inset -1px -1px 1px rgba(255, 255, 255, .8);
+                /* 玻璃厚度 */
+                border: 1px solid rgba(255, 255, 255, .2);
+                /* 毛玻璃 */
+                backdrop-filter: blur(5px);
+            }
+
+            & .icon {
+                display: flex;
+                justify-content: flex-end;
+
+                /* 主軸水平靠右 */
+                @media (max-width:1024px) {
+                    padding: var(--space-md) 0;
+                    order: 1;
+                    /* 子元素的屬性才能用 */
+                }
+
+                & a {
+                    width: 35px;
+                    height: 35px;
+                    margin: 0 10px;
+                    transition: 0.35s;
+                }
+
+                & .icon-fb {
+                    background-image: url(../images/icon-fb.svg);
+                }
+
+                & .icon-ig {
+                    background-image: url(../images/icon-ig.svg);
+                }
+
+                & .icon-line {
+                    background-image: url(../images/icon-line.svg);
+                }
+
+                & .icon-fb:hover {
+                    background-image: url(../images/icon-fb-hover.svg);
+                }
+
+                & .icon-ig:hover {
+                    background-image: url(../images/icon-ig-hover.svg);
+                }
+
+                & .icon-line:hover {
+                    background-image: url(../images/icon-line-hover.svg);
+                }
+            }
+
+            & .menu {
+                font-family: "ChettaVissto", serif;
+                display: flex;
+                padding: 0 20px;
+                margin-top: 10px;
+
+                /* 桌機版 */
+                @media (min-width:1025px) {
+                    border-radius: var(--radius-full);
+                    /* 玻璃擬態效果 */
+                    background-color: rgba(255, 255, 255, .4);
+                    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2),
+                        inset -1px -1px 1px rgba(255, 255, 255, .8);
+                    /* 玻璃厚度 */
+                    border: 1px solid rgba(255, 255, 255, .2);
+                    /* 毛玻璃 */
+                    backdrop-filter: blur(5px);
+                }
+
+                /* 平板 */
+                @media (max-width: 1024px) {
+                    flex-direction: column;
+                }
+
+                & a {
+                    margin: 10px;
+
+                    border-bottom: 3px transparent solid;
+                    transition: .35s;
+
+                    &:hover {
+                        color: var(--charcoal);
+                        border-bottom: 3px var(--charcoal) solid;
+                    }
+                }
+            }
+        }
+
+        /* 主按鈕區 */
+        @media (max-width:1024px) {
+            & .show {
+                display: flex;
+                animation: show 1s both;
+            }
+        }
+    }
+}
+
+@keyframes show {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes hide {
+    from {
+        opacity: 1;
+        display: flex;
+    }
+
+    to {
+        opacity: 0;
+        display: none;
+    }
+}
+
+/*----- 共用區 -----*/
+section {
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    /* 主軸：垂直 */
+    justify-content: center;
+    /* 主軸(垂直)置中 */
+    align-items: center;
+    /* 副軸(水平)置中 */
+    height: 100vh;
+    gap: 30px;
+    /* 子元素共用間距 */
+}
+
+/* 標題區 */
+.title {
+    /* margin-bottom: 30px; */
+
+    & h2,
+    & h3 {
+        text-align: center;
+    }
+
+    & h2 {
+        position: relative;
+        font-family: "Lavishly Yours", cursive;
+        font-size: var(--font-xl);
+        border-bottom: 2px solid var(--dark);
+        margin-bottom: 0.5rem;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--charcoal);
+            border-radius: 50%;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            bottom: 5px;
+            right: -15px;
+            width: 15px;
+            height: 15px;
+            background-color: var(--charcoal);
+            border-radius: 50%;
+        }
+    }
+
+    & h3 {
+        font-family: "Chiron GoRound TC", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 200;
+        font-size: var(--font-md);
+    }
+}
+
+.title-item {
+    font-size: var(--font-lg);
+    font-weight: 500;
+}
+
+/* 共用按鈕區 */
+.btn-more {
+    background-color: var(--secondary-3);
+    color: var(--light);
+    padding: 10px 20px;
+    border-radius: 99px;
+    transition: 0.45s;
+}
+
+.btn-more:hover {
+    background-color: var(--secondary-4);
+}
+
+#gotop {
+    display: none;
+
+    position: fixed;
+    right: 30px;
+    bottom: 60px;
+
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-full);
+
+    /* <button>預設值 */
+    border: none;
+    background-color: var(--secondary-4);
+    cursor: pointer;
+}
+
+/* 列表區 */
+.list-box {
+    display: flex;
+    width: 80%;
+    max-width: 1200px;
+    gap: 30px;
+}
+
+.list-box .item {
+    flex: 1;
+    border: 2px solid var(--secondary-3);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    /* margin: 0 15px; */
+}
+
+/* 最新消息 */
+#news {
+    background-color: var(--bg-1);
+}
+
+#news a:hover figure {
+    filter: brightness(70%);
+}
+
+#news a:hover .content {
+    background-color: var(--light);
+}
+
+#news figure {
+    height: 30vh;
+    transition: .45s;
+    /* 轉場效果要寫在有變化的元素身上 */
+}
+
+#news img {
+    object-fit: cover;
+    height: 100%;
+    /* w100%在reset中已設定 */
+}
+
+#news .content {
+    padding: 15px 20px;
+    transition: .45s;
+    /* 轉場效果要寫在有變化的元素身上 */
+}
+
+#news p {
+    text-align: justify;
+    /* 齊行 */
+
+    /* 多行省略 */
+    overflow: hidden;
+    /* 超過p區塊隱藏 */
+    text-overflow: ellipsis;
+    /* 文字超過範圍出現省略號 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+}
+
+/* 平板 */
+@media (max-width: 1024px) {
+    #news .item:last-child {
+        display: none;
+    }
+}
+
+/* 手機 */
+@media (max-width: 640px) {
+    #news .item:nth-child(n+2) {
+        display: none;
+    }
+}
+
+
+/* --------- 服務項目 -------- */
+#service {
+    background-color: var(--bg-2);
+}
+
+#service .item {
+    display: flex;
+    align-items: flex-end;
+    height: 60vh;
+    background-size: cover;
+    background-position: center;
+}
+
+#service .item:nth-child(1) {
+    background-image: url(../images/pt_svc1.jpg);
+}
+
+#service .item:nth-child(2) {
+    background-image: url(../images/pt_svc2.jpg);
+}
+
+#service .item:nth-child(3) {
+    background-image: url(../images/pt_svc3.jpg);
+}
+
+#service .item:nth-child(4) {
+    background-image: url(../images/pt_svc4.jpg);
+}
+
+#service a {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--light);
+    padding: 10px 15px;
+    transition: 0.45s;
+}
+
+#service a:hover {
+    filter: invert(100%);
+    /* 反轉(負片)交換顏色(黑變白/白變黑) */
+}
+
+
+#service p {
+    /* 預設寬度為hug會包含文字總寬，所以需限制<p>的爸爸為w100%寬度 */
+    /* 單行省略(記得去父元素身上設定w100%) */
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/* 平板 */
+@media (max-width: 1024px) {
+    #service .list-box {
+        flex-direction: column;
+        height: 70vh;
+
+        & .item:last-child {
+            display: none;
+        }
+    }
+}
+
+/* 手機 */
+@media (max-width: 640px) {
+    #service .list-box .item:nth-child(n+3) {
+        display: none;
+    }
+}
+
+/* ------- 相關影片-------- */
+#video {
+    background-image: url(../images/bg-fidex.jpg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    /* 平板 */
+    @media (max-width: 1024px) {
+        height: auto;
+        padding: 100px 0;
+    }
+}
+
+.planter {
+    height: 60vh;
+
+    @media (max-width:1024px) {
+        width: 80%;
+        height: auto;
+    }
+}
+
+/* --------關於我們--------- */
+#about {
+    position: relative;
+    background-color: rgba(205, 170, 171, 0.8);
+}
+
+/* 浮動捲軸區 */
+#about>div {
+    z-index: 1;
+    /* 指定下一層div，第二層以後的不管 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(255, 255, 255, .7);
+
+    width: 60%;
+    height: 100%;
+    /* 相對於父元素的比例 */
+    padding: 100px 50px;
+    
+    @media (max-width: 1024px) {
+        width: 80%;
+    }
+    
+    @media (max-width: 640px) {
+        width: 90%;        
+        padding: 80px 30px;
+    }
+}
+
+#about .content {
+    overflow: scroll;
+}
+
+#about .content::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    background-color: transparent;
+}
+
+#about .content::-webkit-scrollbar-button {
+    width: 10px;
+    height: 10px;
+}
+
+/* 捲軸軌道 */
+#about .content::-webkit-scrollbar-track {
+    background-color: var(--secondary-3);
+    border-radius: 99px;
+}
+
+#about h1 {
+    font-size: var(--font-md);
+    font-weight: bold;
+    margin: 50px 0 30px;
+}
+
+/* 背景影片 */
+.video-flower {
+    position: absolute;
+    /* z-index: -1; */
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    opacity: .3;
+}
+
+/* 聯絡我們 */
+#contact {
+    position: relative;
+    overflow: clip;
+    /* 溢位時剪裁 */
+    background-color: var(--bg-1);
+    /* 不管長輩直接抓視窗高度 */
+
+    & .content {
+        display: flex;
+        width: 70%;
+
+        & .address {
+            flex: 1;
+            /* 父元素一定要設定寬度，讓子元素有均分的依據 */
+
+            & h1 {
+                font-size: var(--font-lg);
+                margin-bottom: 10px;
+            }
+
+            & address {
+                margin-bottom: 20px;
+
+                & p {
+                    font-size: var(--font-xs);
+                }
+            }
+
+            & iframe {
+                width: 400px;
+                height: 300px;
+            }
+
+            /* 平板 */
+            @media (max-width: 1024px) {
+
+                & iframe {
+                    width: 250px;
+                    height: 300px;
+                }
+            }
+        }
+
+        & form {
+            flex: 1;
+
+            &>* {
+                /* 指定下一層所有元素 */
+                display: block;
+            }
+
+            & label {
+                margin: 12px 0 6px;
+                /* 上  左右  下 */
+            }
+
+            & input,
+            textarea {
+                width: 100%;
+                border: 2px solid var(--secondary-3);
+                /* 邊框 */
+                font-size: var(--font-sm);
+                /* 使用者輸入的值的字級 */
+                padding: 10px;
+                /* 邊框與文字之間的內距 */
+                color: var(--secondary-4);
+                /* 值的字色 */
+                border-radius: 6px;
+                /* 圓角 */
+
+                &:focus {
+                    outline: 2px solid var(--secondary-3);
+                    /* 外邊框 */
+                }
+
+                &::placeholder {
+                    color: var(--secondary-3);
+                }
+            }
+        }
+    }
+
+    /* 手機 */
+    @media (max-width: 640px) {
+        & .content {
+            flex-direction: column;
+        }
+    }
+
+    & .flower-r {
+        position: absolute;
+        left: -65px;
+        bottom: -135px;
+        transform: scale(70%) rotate(-10deg);
+    }
+
+    & .flower-w {
+        position: absolute;
+        right: -40px;
+        top: -10px;
+        transform: scale(80%) rotate(-40deg);
+    }
+
+    /* 手機 */
+    @media (max-width: 640px) {
+        & figure {
+            display: none;
+        }
+    }
+}
+
+/* 手機 */
+@media (max-width: 640px) {
+    #contact {
+        height: auto;
+        /* 取消桌機版的h100vh */
+        padding: 100px 0;
+        /* padding會包含背景且不會改變座標 */
+    }
+}
+
+/* css btn */
+.btn-main {
+    /* position: relative; */
+    /* outline: none; */
+    /* text-decoration: none; */
+    border-radius: 99px;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    /* text-transform: uppercase; 強制英文字母大寫 */
+    height: 60px;
+    width: 210px;
+    /* opacity: 1;透明度 */
+    background-color: #ffffff;
+    border: 2px solid var(--secondary-3);
+
+    margin: 20px auto 0;
+    /* 上(20)  左右(auto)  下(0) */
+    transition: 0.35s;
+}
+
+.btn-main span {
+    color: var(--secondary-4);
+    font-size: var(--font-xs);
+    /* font-weight: 500; */
+    letter-spacing: 1rem;
+    padding-left: 1rem;
+    /* 平衡字距的空間 */
+}
+
+.btn-main:hover {
+    animation: rotate 0.7s ease-in-out both;
+    background-color: var(--secondary-2);
+    transform: rotate(30deg);
+    /* 無用語法。因為both：不抓keyframes重疊屬性，不會套用 */
+}
+
+.btn-main:hover span {
+    animation: storm 0.7s 0.1s ease-in-out both;
+    /* animation-delay: 0.06s; */
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg)
+            /*  translate3d(0, 0, 0) */
+        ;
+    }
+
+    25% {
+        transform: rotate(3deg)
+            /*  translate3d(0, 0, 0) */
+        ;
+    }
+
+    50% {
+        transform: rotate(-3deg)
+            /*  translate3d(0, 0, 0) */
+        ;
+    }
+
+    75% {
+        transform: rotate(1deg)
+            /*  translate3d(0, 0, 0) */
+        ;
+    }
+
+    100% {
+        transform: rotate(0deg)
+            /*  translate3d(0, 0, 0) */
+        ;
+    }
+}
+
+@keyframes storm {
+    0% {
+        transform: translateX(0)
+            /*  translateZ(0) */
+        ;
+    }
+
+    25% {
+        transform: translateX(4px)
+            /*  translateZ(0) */
+        ;
+    }
+
+    50% {
+        transform: translateX(-3px)
+            /*  translateZ(0) */
+        ;
+    }
+
+    75% {
+        transform: translateX(2px)
+            /*  translateZ(0) */
+        ;
+    }
+
+    100% {
+        transform: translateX(0)
+            /*  translateZ(0) */
+        ;
+    }
+}
+
+/* 頁尾區 */
+footer {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--secondary-3);
+    padding: 20px;
+
+    & h2 {
+        font-size: var(--font-lg);
+
+        & span {
+            font-family: "Lavishly Yours", cursive;
+            font-size: var(--font-md);
+            padding-left: 0.5rem;
+        }
+    }
+
+    & nav>ul {
+        /* 「>」指定第一層 */
+        display: flex;
+
+        &>li {
+            margin: 0 1rem;
+        }
+    }
+
+    & small {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 1024px) {
+    footer {
+        flex-direction: column;
+
+        & nav {
+            display: none;
+        }
+
+        & small {
+            align-self: flex-start;
+        }
+    }
+}
+
+/* 平板 */
+@media (max-width: 1024px) {}
+
+/* 手機 */
+@media (max-width: 640px) {}

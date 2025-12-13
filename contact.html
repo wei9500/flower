@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聯絡我們-芮塔花室。花束，盆裁</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script></script>
+</head>
+
+<body> <!-- 顯示給瀏覽者看到的內容 -->
+    <!-- 頁首區 -->
+    <header id="navbar">
+        <!-- logo -->
+        <div class="logo">
+            <a href="./index.html"><img src="./images/logo.svg" alt=""></a>
+        </div>
+        <!-- 導覽列 -->
+        <nav class="navigation">
+            <!-- icon button btn -->
+            <ul class="icon">
+                <li><a href="#" class="icon-fb"></a></li>
+                <li><a href="#" class="icon-ig"></a></li>
+                <li><a href="#" class="icon-line"></a></li>
+            </ul>
+            <!-- 主選單 -->
+            <ul class="menu">
+                <li><a href="./index.html">HOME</a></li>
+                <li><a href="./index.html#news">NEWS</a></li>
+                <li><a href="./index.html#service">SERVICE</a></li>
+                <li><a href="./index.html#video">VIDEO</a></li>
+                <li><a href="./index.html#about">ABOUT</a></li>
+                <li><a href="./contact.html">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- 主要內容區 -->
+    <main>
+        <!-- 聯絡我們區 -->
+        <section id="contact">
+            <!-- 區塊標題 -->
+            <header class="title">
+                <h2>Contact Us</h2>
+                <h3>聯絡我們</h3>
+            </header>
+            <!-- 內容區 -->
+            <div class="content">
+                <!-- 聯絡資訊 -->
+                <div class="address">
+                    <h1>芮塔花室 Rita Flower</h1>
+                    <address>
+                        <p>電話：02-98765432</p>
+                        <p>營業時間：10:00-22:00</p>
+                        <p>地址：台北市中正區大大路10號</p>
+                    </address>
+                    <!-- google map -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.600942578394!2d121.51482591173958!3d25.047613277714962!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a9727d969f51%3A0xd0f3033a81203ed2!2zMTAw5Y-w5YyX5biC5Lit5q2j5Y2A6Ie65YyX6LuK56uZ!5e0!3m2!1szh-TW!2stw!4v1760172215915!5m2!1szh-TW!2stw"
+                        style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <!-- 聯絡表單 -->
+                <form action="" method="post" name="contact-form" id="contact-form" title="留言表單">
+                    <small>「*」為必填欄位</small>
+                    <label for="username">*姓名：</label>
+                    <input type="text" name="username" id="username" placeholder="請輸入姓名" required autofocus>
+                    <label for="tel">聯絡電話：</label>
+                    <input type="tel" name="tel" id="tel" placeholder="0987654321">
+                    <label for="email">*Email：</label>
+                    <input type="email" name="email" id="email" title="電子郵件欄位" required placeholder="userid@email.com">
+                    <label for="message">留言：</label>
+                    <textarea name="message" id="message" rows="5"></textarea>
+                    <!-- 按鈕一定要放在form裡面 -->
+                    <button class="btn-main">
+                        <span>送出</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 裝飾花朵 -->
+            <figure class="flower-r"><img src="./images/flower-r.png" alt="裝飾紅花"></figure>
+            <figure class="flower-w"><img src="./images/flower-w.png" alt="裝飾白花"></figure>
+        </section>
+    </main>
+    <!-- 頁尾區 -->
+    <footer>
+        <!-- 公司名稱 -->
+        <h2>芮塔花室<span>Rita Flower</span></h2>
+        <!-- 網站地圖 -->
+        <nav>
+            <ul>
+                <li><a href="./index.html">HOME</a></li>
+                <li>
+                    <a href="#">NEWS</a>
+                    <!-- 子選單 ul>li*3>a -->
+                    <ul>
+                        <li><a href="">優惠活動</a></li>
+                        <li><a href="">媒體報導</a></li>
+                        <li><a href="">商店公告</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">SERVICE</a>
+                    <ul>
+                        <li><a href="">服務項目1</a></li>
+                        <li><a href="">服務項目2</a></li>
+                        <li><a href="">服務項目3</a></li>
+                        <li><a href="">服務項目4</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">VIDEO</a></li>
+                <li><a href="#">ABOUT</a></li>
+                <li><a href="#">CONTACT</a></li>
+            </ul>
+        </nav>
+        <small>Copyright &copy; 芮塔花室Rita Flower 2025.</small>
+    </footer>
+
+
+
+
+</body>
+
+</html>
